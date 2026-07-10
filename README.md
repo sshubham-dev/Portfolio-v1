@@ -2,6 +2,16 @@
 
 Personal portfolio documenting my journey from self-taught full stack developer to full stack AI engineer while learning production-grade software engineering.
 
+# Features
+
+- Portfolio
+- Blog
+- Project
+- Contact Form
+- Admin Panel
+- CMS
+- AI Chatbot
+
 # Tech Stack
 
 1. Frontend:
@@ -15,15 +25,31 @@ Personal portfolio documenting my journey from self-taught full stack developer 
 3. Database:
 - Mongodb
 
-# Features
+# Folder Structure
 
-- Portfolio
-- Blog
-- Project
-- Contact Form
-- Admin Panel
-- CMS
-- AI Chatbot
+Portfolio/
+|
+|-app/
+|   |-api/
+|       |-dependencies/
+|       |-routes/
+|   |-db/
+|   |-models/
+|   |-schemas/
+|   |-services/
+|   |-utils/
+|   |-main.py
+|-docs/
+|-static/
+|     |-css/
+|     |-images/
+|     |-js/
+|-templates/
+|       |-admin/
+|       |-partials/
+|       |-*.html   
+|
+
 
 # Roadmap
 

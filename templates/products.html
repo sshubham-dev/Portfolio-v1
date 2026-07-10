@@ -35,49 +35,54 @@
   <section class="py-xl bg-background">
     <div class="max-w-container-max mx-auto px-gutter">
       <!-- Filter Controls -->
-      <div
-        class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xl"
-      >
-        <div class="w-full md:w-96">
-          <label class="font-label-sm text-label-sm text-outline mb-sm block"
-            >SEARCH_DATABASE</label
-          >
-          <div class="relative group">
-            <span
-              class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors"
-              data-icon="search"
-              >search</span
+      <form action="/products" method="GET" class="relative group">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xl"
+        >
+          <div>
+            <label class="font-label-sm text-label-sm text-outline mb-sm block"
+              >SEARCH_DATABASE</label
             >
-            <input
-              class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-12 pr-md py-md font-code-md text-code-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-              placeholder="Filter by tech or keyword..."
-              type="text"
-            />
+            <div class="md:w-96">
+              <span
+                class="material-symbols-outlined absolute left-md top-2/3 -translate-y-2/3 text-outline group-focus-within:text-primary transition-colors"
+              >
+                search
+              </span>
+
+              <input
+                type="text"
+                name="q"
+                value="{{ q if q else '' }}"
+                placeholder="Filter by tech or keyword..."
+                class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-12 pr-md py-md font-code-md text-code-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="space-x-2">
+            <select
+              name="category"
+              class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-md font-code-md text-code-md focus:outline-none focus:ring-2 focus:ring-primary/20"
+            >
+              <option value="">All Categories</option>
+
+              <option value="AI/ML">AI/ML</option>
+
+              <option value="FULL STACK">FULL STACK</option>
+
+              <option value="AUTOMATION">AUTOMATION</option>
+            </select>
+
+            <button
+              type="submit"
+              class="px-lg py-md rounded-lg bg-primary text-on-primary font-label-sm"
+            >
+              Search
+            </button>
           </div>
         </div>
-        <div class="flex flex-wrap gap-sm">
-          <button
-            class="px-md py-sm rounded border border-primary bg-primary/10 text-primary font-label-sm text-label-sm transition-all hover:bg-primary/20"
-          >
-            ALL_MODULES
-          </button>
-          <button
-            class="px-md py-sm rounded border border-outline-variant text-on-surface-variant font-label-sm text-label-sm transition-all hover:border-primary hover:text-primary"
-          >
-            AI/ML
-          </button>
-          <button
-            class="px-md py-sm rounded border border-outline-variant text-on-surface-variant font-label-sm text-label-sm transition-all hover:border-primary hover:text-primary"
-          >
-            FULL STACK
-          </button>
-          <button
-            class="px-md py-sm rounded border border-outline-variant text-on-surface-variant font-label-sm text-label-sm transition-all hover:border-primary hover:text-primary"
-          >
-            AUTOMATION
-          </button>
-        </div>
-      </div>
+      </form>
       <!-- Bento-ish Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
         {% for product in products %}

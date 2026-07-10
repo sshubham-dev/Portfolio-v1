@@ -28,9 +28,59 @@
   <!-- Blogs List Section -->
   <section class="py-xl">
     <div class="flex flex-col space-y-xl">
+      <!-- Filter Controls -->
+      <form action="/blogs" method="GET" class="relative group">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xl"
+        >
+          <div>
+            <label class="font-label-sm text-label-sm text-outline mb-sm block"
+              >SEARCH_DATABASE</label
+            >
+            <div class="md:w-96">
+              <span
+                class="material-symbols-outlined absolute left-md top-2/3 -translate-y-2/3 text-outline group-focus-within:text-primary transition-colors"
+              >
+                search
+              </span>
+
+              <input
+                type="text"
+                name="q"
+                value="{{ q if q else '' }}"
+                placeholder="Filter by tech or keyword..."
+                class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-12 pr-md py-md font-code-md text-code-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="space-x-2">
+            <select
+              name="category"
+              class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-md font-code-md text-code-md focus:outline-none focus:ring-2 focus:ring-primary/20"
+            >
+              <option value="">All Categories</option>
+
+              <option value="AI/ML">AI/ML</option>
+
+              <option value="FULL STACK">FULL STACK</option>
+
+              <option value="AUTOMATION">AUTOMATION</option>
+            </select>
+
+            <button
+              type="submit"
+              class="px-lg py-md rounded-lg bg-primary text-on-primary font-label-sm"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+      </form>
       <!-- Blog Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
-        <!-- Blog Card 1 -->
+        <!-- Blog Card -->
+        {% for blog in blogs %}
         <article
           class="group bg-surface-container border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col overflow-hidden h-full"
         >
@@ -59,13 +109,15 @@
                 <span class="material-symbols-outlined text-sm mr-1"
                   >schedule</span
                 >
-                8 min read
+                {{blogs|length}} min read
               </span>
             </div>
             <h3
               class="font-headline-md text-headline-md text-on-surface mb-md group-hover:text-primary transition-colors"
             >
-              Scaling Transformers for Real-time Edge Inference
+             <a href="/blog/{{ blog.slug }}" class="hover:underline"
+                >{{ blog.title }}</a
+              
             </h3>
             <p
               class="font-body-md text-body-md text-on-surface-variant mb-xl line-clamp-3"
@@ -79,7 +131,7 @@
             >
               <a
                 class="text-primary font-label-sm text-label-sm flex items-center group-hover:underline"
-                href="#"
+                href="/blog/{{ blog.slug }}"
               >
                 READ_FULL_SOURCE
                 <span class="material-symbols-outlined ml-1"
@@ -93,130 +145,7 @@
             </div>
           </div>
         </article>
-        <!-- Blog Card 2 -->
-        <article
-          class="group bg-surface-container border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col overflow-hidden h-full"
-        >
-          <div class="aspect-video relative overflow-hidden">
-            <img
-              alt="Clean Architecture"
-              class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-              data-alt="A minimalist IDE interface displayed on a sleek monitor with a dark theme background and syntax highlighting in shades of cyan and slate. The workspace is dimly lit with a soft ambient glow from behind the screen. The focus is on clean, efficient code structure, reflecting a modern engineering aesthetic."
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKknGz9UWA531H5-S0bNFZO2IjCcMzpiXt-h8N6a2arNpWlZS68aeNprJiw4S2uLVNe77RwMCdiybhKPhEWzx9bXz8ckSSnkLfrrOhmVWayY9JU7tggj19NWCSMvJnayzburT6i2kHyt2qq6purBO-nDM95VmXxiR_nNv3B4v7-pLlkYd3_FnQnMEwiowUmAcQocsRhMGJItG2wnkuy5mr3MNYYoBspOGkFMfszhB4ngPrGW0ttfVuBGwH23YR1-N5CWHwq6zUJWE"
-            />
-            <div class="absolute top-md left-md">
-              <span
-                class="bg-surface/80 backdrop-blur-md text-primary font-label-sm text-label-sm px-sm py-xs border border-primary/20"
-                >BACKEND_ENG</span
-              >
-            </div>
-          </div>
-          <div class="p-lg flex flex-col flex-grow">
-            <div class="flex items-center justify-between mb-sm">
-              <span class="font-code-md text-code-md text-on-surface-variant"
-                >2024.09.28</span
-              >
-              <span
-                class="font-code-md text-code-md text-on-surface-variant flex items-center"
-              >
-                <span class="material-symbols-outlined text-sm mr-1"
-                  >schedule</span
-                >
-                12 min read
-              </span>
-            </div>
-            <h3
-              class="font-headline-md text-headline-md text-on-surface mb-md group-hover:text-primary transition-colors"
-            >
-              Microservices vs. The AI Monolith: Choosing Your Stack
-            </h3>
-            <p
-              class="font-body-md text-body-md text-on-surface-variant mb-xl line-clamp-3"
-            >
-              Evaluating performance trade-offs between distributed systems and
-              high-density monoliths in the era of GPU-accelerated computing.
-            </p>
-            <div
-              class="mt-auto flex justify-between items-center border-t border-outline-variant pt-md"
-            >
-              <a
-                class="text-primary font-label-sm text-label-sm flex items-center group-hover:underline"
-                href="#"
-              >
-                READ_FULL_SOURCE
-                <span class="material-symbols-outlined ml-1"
-                  >arrow_forward</span
-                >
-              </a>
-              <span
-                class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"
-                >database</span
-              >
-            </div>
-          </div>
-        </article>
-        <!-- Blog Card 3 -->
-        <article
-          class="group bg-surface-container border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col overflow-hidden h-full"
-        >
-          <div class="aspect-video relative overflow-hidden">
-            <img
-              alt="Data Security"
-              class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-              data-alt="A matrix of data streams cascading down a dark terminal window with vibrant cyan characters. The scene evokes a feeling of high-speed data processing and cybersecurity. The lighting is low-key, focused on the glowing digits, creating a high-contrast technical environment."
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9XSviDcqSJ55e21D2E9H5VKm3gBInwOL8WIgYXfo3JY-fqq0V04yRiKWGN4I4RtM4caUrmEuHGbqhrifW4wHg9oPF-EgpZTRrzB2JOGDwuYdgoFqWyUI0Qn5wvoc-qRaeW2kxFwloxrXWPZYxayxscWMxF5Gfma6kH0Ep8qHbArrwtGbKxqSSEZKpIH9_Wn6yfGm8CfXO-Whdb0JqiPTx0FHjBXT2VFI2A-r8vKkKhRNQLIniz57Cz-oHLD77WpIFNFoHf2ksBtw"
-            />
-            <div class="absolute top-md left-md">
-              <span
-                class="bg-surface/80 backdrop-blur-md text-primary font-label-sm text-label-sm px-sm py-xs border border-primary/20"
-                >SECURITY</span
-              >
-            </div>
-          </div>
-          <div class="p-lg flex flex-col flex-grow">
-            <div class="flex items-center justify-between mb-sm">
-              <span class="font-code-md text-code-md text-on-surface-variant"
-                >2024.09.15</span
-              >
-              <span
-                class="font-code-md text-code-md text-on-surface-variant flex items-center"
-              >
-                <span class="material-symbols-outlined text-sm mr-1"
-                  >schedule</span
-                >
-                5 min read
-              </span>
-            </div>
-            <h3
-              class="font-headline-md text-headline-md text-on-surface mb-md group-hover:text-primary transition-colors"
-            >
-              Securing Vector Databases: A Practical Guide
-            </h3>
-            <p
-              class="font-body-md text-body-md text-on-surface-variant mb-xl line-clamp-3"
-            >
-              Ensuring data privacy and preventing prompt injection
-              vulnerabilities in RAG-based enterprise applications.
-            </p>
-            <div
-              class="mt-auto flex justify-between items-center border-t border-outline-variant pt-md"
-            >
-              <a
-                class="text-primary font-label-sm text-label-sm flex items-center group-hover:underline"
-                href="#"
-              >
-                READ_FULL_SOURCE
-                <span class="material-symbols-outlined ml-1"
-                  >arrow_forward</span
-                >
-              </a>
-              <span
-                class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"
-                >shield</span
-              >
-            </div>
-          </div>
-        </article>
+        {% endfor %}
       </div>
       <!-- Load More Button -->
       <div class="flex justify-center mt-xl">
