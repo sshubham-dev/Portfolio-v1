@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Form
-from services.hire_service import create_hire
+from app.services.hire_service import create_hire
 
 router = APIRouter()
 

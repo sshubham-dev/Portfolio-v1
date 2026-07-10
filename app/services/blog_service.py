@@ -1,8 +1,8 @@
 from fastapi import HTTPException
 from pymongo import ReturnDocument
-from db.database import blogs_collection
-from utils.query import search
-from utils.logger import logger
+from app.db.database import blogs_collection
+from app.utils.query import search
+from app.utils.logger import logger
 
 
 def get_all_blogs(q, category, page, limit, sort_by="title", sort_order=1):

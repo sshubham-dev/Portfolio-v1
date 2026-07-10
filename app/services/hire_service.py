@@ -1,5 +1,5 @@
-from db.database import hire_collection
-from schemas.hire_schema import HireSchema
+from app.db.database import hire_collection
+from app.schemas.hire_schema import HireSchema
 
 def create_hire(data: HireSchema):
     print(data)

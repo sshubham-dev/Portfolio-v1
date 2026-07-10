@@ -1,5 +1,5 @@
 import os
-from db.connection import client
+from app.db.connection import client
 
 # print(client[os.getenv("DATABASE_NAME")])
 database = client[os.getenv("DATABASE_NAME")]

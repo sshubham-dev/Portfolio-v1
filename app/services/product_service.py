@@ -1,9 +1,9 @@
 from fastapi import HTTPException
 from pymongo import ReturnDocument
-from db.database import products_collection
-from schemas.product_schema import ProductSchema
-from utils.query import search
-from utils.logger import logger
+from app.db.database import products_collection
+from app.schemas.product_schema import ProductSchema
+from app.utils.query import search
+from app.utils.logger import logger
 
 
 def get_all_products(q, category, page, limit, sort_by="title", sort_order=1):

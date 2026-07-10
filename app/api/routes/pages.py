@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
-from services.product_service import get_all_products, get_product_by_slug, get_related_products
-from services.blog_service import get_all_blogs, get_blog_by_slug, get_related_blogs
-from utils.logger import logger
+from app.services.product_service import get_all_products, get_product_by_slug, get_related_products
+from app.services.blog_service import get_all_blogs, get_blog_by_slug, get_related_blogs
+from app.utils.logger import logger
 
 router = APIRouter()
 templates = Jinja2Templates(directory="../templates")

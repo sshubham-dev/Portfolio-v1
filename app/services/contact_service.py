@@ -1,5 +1,5 @@
-from db.database import contact_collection
-from schemas.contact_schema import ContactSchema
+from app.db.database import contact_collection
+from app.schemas.contact_schema import ContactSchema
 
 def create_contact(data: ContactSchema):
     print(data)

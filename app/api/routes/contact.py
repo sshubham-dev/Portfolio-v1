@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Form
-from services.contact_service import create_contact
-from utils.logger import logger
+from app.services.contact_service import create_contact
+from app.utils.logger import logger
 
 router = APIRouter()
 

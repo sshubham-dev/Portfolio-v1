@@ -3,10 +3,10 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from api.routes.pages import router as pages_router
-from api.routes.ai import router as ai_router
-from api.routes.contact import router as contact_router
-from api.routes.hire import router as hire_router
+from app.api.routes.pages import router as pages_router
+from app.api.routes.ai import router as ai_router
+from app.api.routes.contact import router as contact_router
+from app.api.routes.hire import router as hire_router
 
 app = FastAPI()
 
