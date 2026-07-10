@@ -6,7 +6,7 @@ from app.services.blog_service import get_all_blogs, get_blog_by_slug, get_relat
 from app.utils.logger import logger
 
 router = APIRouter()
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
 
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
