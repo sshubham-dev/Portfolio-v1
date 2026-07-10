@@ -1,4 +1,3 @@
-import uvicorn
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -58,7 +57,3 @@ async def global_exception_handler(request: Request, exc: Exception):
         },
         status_code=500,
     )
-
-
-if __name__ == "__main__":
-    uvicorn.run("app.main:app", reload=True)
