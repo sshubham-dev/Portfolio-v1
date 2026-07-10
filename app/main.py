@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from pathlib import Path
 
 from app.api.routes.pages import router as pages_router
 from app.api.routes.ai import router as ai_router
@@ -9,10 +10,10 @@ from app.api.routes.contact import router as contact_router
 from app.api.routes.hire import router as hire_router
 
 app = FastAPI()
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-templates = Jinja2Templates(directory="../templates")
-
-app.mount("/static", StaticFiles(directory="../static"), name="static")
+templates = Jinja2Templates(directory=BASE_DIR / "templates")
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 app.include_router(pages_router)
 app.include_router(ai_router)

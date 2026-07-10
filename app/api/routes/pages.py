@@ -1,11 +1,14 @@
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
+from pathlib import Path
 from app.services.product_service import get_all_products, get_product_by_slug, get_related_products
 from app.services.blog_service import get_all_blogs, get_blog_by_slug, get_related_blogs
 from app.utils.logger import logger
 
 router = APIRouter()
-templates = Jinja2Templates(directory="../templates")
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 @router.get("/")
 async def home(request: Request):
